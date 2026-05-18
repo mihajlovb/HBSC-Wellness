@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ОК Сум — Wellness платформа за млади</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-logo">💚 ОК Сум</div>
+    <div class="nav-links">
+      <a href="#home" class="nav-link active">Дома</a>
+      <a href="#mood" class="nav-link">Расположение</a>
+      <a href="#habits" class="nav-link">Навики</a>
+      <a href="#stats" class="nav-link">Статистики</a>
+      <a href="#info" class="nav-link">HBSC Факти</a>
+    </div>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🌍 Инспирирано од HBSC истражувањето</div>
+      <h1>Како си денес?</h1>
+      <p class="hero-sub">Следи го своето ментално здравје, гради здрави навики и открива факти за добросостојбата на младите.</p>
+      <div class="hero-buttons">
+        <a href="#mood" class="btn btn-primary">Провери расположение</a>
+        <a href="#stats" class="btn btn-ghost">Погледни статистики</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-circle c1"></div>
+      <div class="hero-circle c2"></div>
+      <div class="hero-circle c3"></div>
+      <div class="hero-emoji-cloud">
+        <span>😊</span><span>🏃</span><span>😴</span><span>📚</span><span>🧘</span><span>💪</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOOD TRACKER -->
+  <section id="mood" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">🧠 Ментално здравје</span>
+        <h2>Дневен трекер на расположение</h2>
+        <p>Забележувај го твоето расположение секој ден и препознај шаблони со текот на времето.</p>
+      </div>
+
+      <div class="mood-card">
+        <h3>Како се чувствуваш сега?</h3>
+        <div class="mood-emojis">
+          <button class="mood-btn" data-mood="5" data-label="Одлично">😄<span>Одлично</span></button>
+          <button class="mood-btn" data-mood="4" data-label="Добро">😊<span>Добро</span></button>
+          <button class="mood-btn" data-mood="3" data-label="Ок">😐<span>Ок</span></button>
+          <button class="mood-btn" data-mood="2" data-label="Лошо">😔<span>Лошо</span></button>
+          <button class="mood-btn" data-mood="1" data-label="Многу лошо">😞<span>Многу лошо</span></button>
+        </div>
+
+        <div class="mood-extra hidden" id="moodExtra">
+          <div class="mood-factors">
+            <p class="factor-label">Што влијаеше на твоето расположение?</p>
+            <div class="factor-chips">
+              <button class="chip" data-factor="school">📚 Училиште</button>
+              <button class="chip" data-factor="friends">👫 Пријатели</button>
+              <button class="chip" data-factor="sleep">😴 Спиење</button>
+              <button class="chip" data-factor="sport">🏃 Спорт</button>
+              <button class="chip" data-factor="family">🏠 Семејство</button>
+              <button class="chip" data-factor="social">📱 Социјални мрежи</button>
+              <button class="chip" data-factor="stress">😤 Стрес</button>
+              <button class="chip" data-factor="alone">🌙 Осаменост</button>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="saveMood">Зачувај расположение 💾</button>
+        </div>
+
+        <div class="mood-saved hidden" id="moodSaved">
+          <div class="saved-icon">✅</div>
+          <p>Расположението е зачувано! Продолжи да го следиш секој ден.</p>
+        </div>
+      </div>
+
+      <!-- Weekly chart -->
+      <div class="chart-card">
+        <h3>Твоето расположение оваа недела</h3>
+        <canvas id="moodChart" height="120"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRESS CHECKER -->
+  <section id="stress" class="section bg-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">😤 Стрес и анксиозност</span>
+        <h2>Провери го твоето ниво на стрес</h2>
+        <p>Кратка проверка базирана на научно валидирани прашања.</p>
+      </div>
+
+      <div class="stress-quiz" id="stressQuiz">
+        <div class="quiz-progress">
+          <div class="quiz-bar"><div class="quiz-fill" id="quizFill"></div></div>
+          <span id="quizCounter">1 / 5</span>
+        </div>
+        <div class="quiz-question" id="quizQuestion">
+          <p id="questionText">Колку често се чувствуваш преоптоварено со обврски?</p>
+          <div class="quiz-options" id="quizOptions">
+            <button class="quiz-opt" data-val="0">Речиси никогаш</button>
+            <button class="quiz-opt" data-val="1">Понекогаш</button>
+            <button class="quiz-opt" data-val="2">Доста често</button>
+            <button class="quiz-opt" data-val="3">Речиси секогаш</button>
+          </div>
+        </div>
+        <div class="quiz-result hidden" id="quizResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HABITS TRACKER -->
+  <section id="habits" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">💪 Здрави навики</span>
+        <h2>Дневни wellness предизвици</h2>
+        <p>Мали чекори, голема промена. Заокружи ги навиките кои ги правиш денес.</p>
+      </div>
+
+      <div class="habits-grid" id="habitsGrid">
+        <!-- filled by JS -->
+      </div>
+
+      <div class="habits-summary" id="habitsSummary">
+        <div class="summary-ring">
+          <svg viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="42" class="ring-bg"/>
+            <circle cx="50" cy="50" r="42" class="ring-fg" id="ringFg"
+              stroke-dasharray="264" stroke-dashoffset="264"/>
+          </svg>
+          <div class="ring-text">
+            <span id="ringNum">0</span>
+            <small>/ <span id="ringTotal">0</span></small>
+          </div>
+        </div>
+        <div class="summary-msg" id="summaryMsg">Започни со означување на навиките!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS / HBSC DATA -->
+  <section id="stats" class="section bg-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">📊 HBSC Статистики</span>
+        <h2>Добросостојбата на младите во бројки</h2>
+        <p>Реални податоци од меѓународното HBSC истражување — здравје, навики и предизвици кај ученици 11–15 год.</p>
+      </div>
+
+      <div class="stats-tabs">
+        <button class="tab-btn active" data-tab="mental">🧠 Ментално</button>
+        <button class="tab-btn" data-tab="physical">🏃 Физичко</button>
+        <button class="tab-btn" data-tab="digital">📱 Дигитално</button>
+        <button class="tab-btn" data-tab="social">👫 Социјално</button>
+      </div>
+
+      <div class="tab-content" id="tabContent">
+        <!-- filled by JS -->
+      </div>
+
+      <div class="charts-row">
+        <div class="chart-card half">
+          <h3>Стрес кај ученици по возраст</h3>
+          <canvas id="stressChart" height="200"></canvas>
+        </div>
+        <div class="chart-card half">
+          <h3>Физичка активност (≥60 мин/ден)</h3>
+          <canvas id="activityChart" height="200"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HBSC FACTS CARDS -->
+  <section id="info" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">💡 Знаеше ли?</span>
+        <h2>HBSC факти за млади</h2>
+        <p>Истражувањето покрива преку 280.000 ученици во 51 земја. Еве некои клучни наоди.</p>
+      </div>
+
+      <div class="facts-carousel" id="factsCarousel">
+        <!-- filled by JS -->
+      </div>
+
+      <div class="tips-section">
+        <h3>🌱 Препораки за подобра добросостојба</h3>
+        <div class="tips-grid" id="tipsGrid">
+          <!-- filled by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">💚 ОК Сум</div>
+          <p>Дигитална платформа за добросостојба на млади инспирирана од HBSC истражувањето.</p>
+        </div>
+        <div>
+          <h4>Извори</h4>
+          <a href="https://hbsc.org" target="_blank">HBSC International Study</a>
+          <a href="https://www.mkhbsc.com" target="_blank">MK HBSC Platform</a>
+        </div>
+        <div>
+          <h4>Теми</h4>
+          <span>Ментално здравје · Стрес · Физичка активност · Спиење · Дигитална добросостојба</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 ОК Сум — Изработено од Борјан Михајлов по предметот ПНУВ</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
